@@ -126,7 +126,7 @@ function answer(ok){const c=cur();if(!c||!ui.flip)return;snap();const[id,retry,d
    if(!retry&&!resting(id)){s.s=(s.s||0)+1;s.d=[d,today(id)+1];
    if(m==="main"&&s.s>=S.set.target&&s.k!=="C"){s.k="C";s.c=d;drop(id);S.deck.done.push(id);msg=`Cleared: ${map[id].g}`}}}
  else{s.m=(s.m??(s.w||0))+1;s.w=(s.w||0)+1;s.s=0;s.d=[d,0];s.nd=[d,0];if(S.need[id]!=null)S.need[id]=0;else if(s.m>=S.set.miss){msg=`Wrong ${s.m} times, so it's now in Needs practice`;toNeed(id)}else{msg=`Wrong ${s.m} of ${S.set.miss}`;act=["Add to Needs practice","need",id]}
-  S.q[m]=S.q[m].filter(x=>x[0]!==id);S.q[m].splice(Math.min(4,S.q[m].length),0,[id,1,dir])}
+  S.q[m]=S.q[m].filter(x=>x[0]!==id);S.q[m].splice(Math.min(10,S.q[m].length),0,[id,1,dir])}
  s.l=d;s.y=S.cycles.length;if(m==="main"&&!S.deck.ids.length)finish();after();if(msg)toast(msg,act)}
 function finish(){const k=S.deck;if(!k)return;if(k.done.length||k.r||k.w)S.cycles.unshift({n:S.cycles.length+1,name:k.name,from:k.at,to:day(),done:k.done,left:k.ids.length,r:k.r||0,w:k.w||0,note:""});S.deck=null;S.q.main=[];if(S.cycles.length)ui.end=S.cycles[0].n}
 function setKnown(id,on){if(on){S.st[id]={...(S.st[id]||{}),k:"K"};drop(id);offNeed(id)}else if(S.st[id])delete S.st[id].k}
